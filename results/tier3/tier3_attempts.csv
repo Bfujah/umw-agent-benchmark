@@ -1,0 +1,487 @@
+model,replicate,stem,level,instance,task_id,expected,answer,correct,errored,latency_s,input_tokens,output_tokens,reasoning_tokens,n_turns,n_tool_calls,stopped_reason,error,source_file
+gpt-4.1,1,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,14.256494699999166,14289,294,0,13,12,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,11.764322700000776,14276,294,0,13,12,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,11.59887869999875,14384,298,0,13,12,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,11.602619099998265,15498,294,0,13,12,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,11.303313000000344,15290,294,0,13,12,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,10.947147099999711,15446,294,0,13,12,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,10.57710699999734,16675,382,0,11,16,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,12.534763600000588,16538,294,0,13,12,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,12.905468099997961,16031,294,0,13,12,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,insufficient information,False,False,2.0528812000011385,1814,157,0,2,8,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12798,False,False,25.263671200002136,65946,904,0,19,32,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12891,True,False,25.087623400002485,47036,934,0,20,32,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,insufficient information,False,False,4.345813100000669,7642,364,0,4,17,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,insufficient information,False,False,1.9849508000006608,1956,157,0,2,8,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,insufficient information,False,False,4.102549500003079,7578,372,0,4,17,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,insufficient information,False,False,4.2771429999993416,8070,372,0,4,17,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12798,False,False,17.993265599998267,28020,1008,0,12,31,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12798,False,False,12.910980600001494,13348,783,0,5,24,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,insufficient information,False,False,2.148875400001998,1806,157,0,2,8,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,18.44232489999922,38181,558,0,18,24,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,17.022671800001262,35752,629,0,17,25,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,insufficient information,False,False,2.0853979000021354,2024,157,0,2,8,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,insufficient information,False,False,2.1261006999993697,1924,157,0,2,8,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12923,False,False,19.68281019999995,39060,901,0,11,30,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,25.413641800001642,58083,886,0,20,32,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,insufficient information,False,False,4.307915299999877,8004,373,0,4,17,answered,,gpt41_tier3_r1.json
+gpt-4.1,1,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,21.9994071000001,66530,695,0,18,24,answered,,gpt41_tier3_r1.json
+gpt-4.1,2,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,11.97010500000033,14289,294,0,13,12,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,12.034585400000651,14276,294,0,13,12,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,12.005779099999927,14354,294,0,13,12,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,11.514909100002114,15498,294,0,13,12,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,11.721059499999683,15290,294,0,13,12,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,11.100205600003392,15446,294,0,13,12,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,11.692211199999292,16748,390,0,11,16,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,15.583991100000276,32254,557,0,11,17,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,12.132969399997819,16031,294,0,13,12,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,insufficient information,False,False,2.7325499999969907,1814,157,0,2,8,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12798,False,False,24.150869799999782,65946,904,0,19,32,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12891,True,False,22.966734999998152,47036,934,0,20,32,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,insufficient information,False,False,2.0856663000013214,1958,149,0,2,8,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,insufficient information,False,False,2.0779642000015883,1956,157,0,2,8,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,insufficient information,False,False,5.294519099999889,7578,372,0,4,17,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,insufficient information,False,False,4.504305700000259,8070,372,0,4,17,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12891,True,False,23.8208446000026,50276,934,0,20,32,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12798,False,False,25.18445789999896,63741,995,0,17,30,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,insufficient information,False,False,2.6531375000013213,1806,157,0,2,8,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,18.717237699998805,38181,558,0,18,24,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,17.750545499999134,38487,558,0,18,24,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,insufficient information,False,False,2.369354400001612,2024,157,0,2,8,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12915,True,False,12.797996299999795,13101,873,0,5,32,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,insufficient information,False,False,4.045449000001099,7664,373,0,4,17,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,25.63496490000034,60328,878,0,22,32,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,insufficient information,False,False,4.570209600002272,8004,373,0,4,17,answered,,gpt41_tier3_r2.json
+gpt-4.1,2,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,19.049687700000504,41244,566,0,18,24,answered,,gpt41_tier3_r2.json
+gpt-4.1,3,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,11.4792051000004,14289,294,0,13,12,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,11.517684300000838,14276,294,0,13,12,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,11.275840599999356,21473,237,0,10,9,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,11.518578799998068,15498,294,0,13,12,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,12.224974100001418,15290,294,0,13,12,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,12.45566300000064,15446,294,0,13,12,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,9.847209499999735,15952,382,0,11,16,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,11.310552599999937,16538,294,0,13,12,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,10.970277899999928,16031,294,0,13,12,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,insufficient information,False,False,4.853548899998714,7372,373,0,4,17,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,insufficient information,False,False,4.137443199997506,1800,157,0,2,8,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12798,False,False,26.49981690000277,43196,896,0,19,31,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,insufficient information,False,False,1.9546991999995953,1958,149,0,2,8,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,insufficient information,False,False,2.005970999998681,1956,157,0,2,8,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12798,False,False,32.18645919999835,82715,1224,0,20,40,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,insufficient information,False,False,4.047359300002427,8070,372,0,4,17,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12798,False,False,8.884096699999645,7298,504,0,5,17,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12798,False,False,13.466715699996712,10883,928,0,6,31,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,insufficient information,False,False,1.9888329999994312,1806,157,0,2,8,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,26.303185900000244,54569,841,0,24,31,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,22.742942499997298,39902,722,0,21,27,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,insufficient information,False,False,1.8688666000016383,2024,157,0,2,8,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,insufficient information,False,False,1.9634956999980204,1924,157,0,2,8,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,31.248748500001966,99372,1126,0,21,41,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,26.757113499999832,54180,840,0,19,31,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,insufficient information,False,False,8.932994899998448,8004,373,0,4,17,answered,,gpt41_tier3_r3.json
+gpt-4.1,3,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,25.621034200001304,66530,695,0,18,24,answered,,gpt41_tier3_r3.json
+gpt-4.1-mini,1,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,13.444984799996746,7857,622,0,4,25,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,29.049676099999488,41722,870,0,20,33,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12798,False,False,22.488381899998785,40514,853,0,13,33,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,20.874634399999195,41257,758,0,13,26,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,13.951460500000394,19425,480,0,12,19,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,11.689111200001207,19401,470,0,8,17,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,21.481624200001534,28819,744,0,13,26,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12798,False,False,18.09769750000123,34157,705,0,11,24,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,23.988995100000466,41339,854,0,19,32,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12891,True,False,32.21513800000321,52052,1040,0,22,43,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12798,False,False,34.229118799998105,62456,1032,0,26,39,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12798,False,False,37.11530899999707,66487,1064,0,27,40,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12798,False,False,29.833552599997347,71771,920,0,20,33,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12798,False,False,34.06324139999924,67428,904,0,19,32,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12891,True,False,53.126230199999554,98089,1660,0,34,55,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12798,False,False,14.969385599997622,16270,798,0,6,33,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12891,True,False,15.693129100000078,8608,734,0,4,25,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12798,False,False,36.751187600002595,64714,1008,0,26,39,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12915,True,False,36.135018499997386,74425,1060,0,27,40,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,12.270390800000314,8840,718,0,4,25,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,36.73520070000086,70551,1107,0,26,39,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,insufficient information,False,False,13.134054299996933,12697,671,0,5,25,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,insufficient information,False,False,4.065776000003098,3233,189,0,3,9,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,31.205726100000902,56342,949,0,20,33,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,13.70818589999908,9680,707,0,4,25,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,20.77629689999958,19301,767,0,11,32,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,1,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,28.652015399999073,76075,887,0,19,32,answered,,gpt41mini_tier3_r1.json
+gpt-4.1-mini,2,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,19.07223779999913,29328,510,0,18,24,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,21.944219499997416,30126,534,0,18,24,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,19.674788699998317,30778,550,0,18,24,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,27.814072000001033,42690,846,0,20,33,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,11.456848300000274,25194,406,0,10,17,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12798,False,False,18.64560850000271,33233,672,0,11,24,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,19.572147200000472,42427,726,0,13,26,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,12.868328900000051,17697,424,0,11,17,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,17.781310800000938,31740,510,0,18,24,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12891,True,False,17.122287499998492,16175,783,0,11,32,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12798,False,False,25.202211899999384,65946,904,0,19,32,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12891,True,False,28.15373980000004,20042,1206,0,12,48,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12798,False,False,32.48189089999869,65374,1048,0,26,39,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12798,False,False,27.47885849999875,45804,906,0,19,32,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12891,True,False,35.587311999999656,126925,1251,0,29,56,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12798,False,False,14.649960900002043,11102,856,0,6,33,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12891,True,False,22.215763000000152,29751,948,0,15,36,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12891,True,False,35.410831600001984,74599,1102,0,28,41,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12915,True,False,11.817107700000633,12450,625,0,5,25,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,11.87381280000045,8840,717,0,4,25,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,32.82547940000222,73301,969,0,19,32,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,12915,True,False,27.586808699998073,75201,974,0,19,32,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12915,True,False,46.11107550000088,70651,1083,0,26,39,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,39.46409439999843,85174,1283,0,28,48,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,18.449996300001658,19741,864,0,11,32,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,33.85090950000085,73329,1097,0,26,39,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,2,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,35.39837650000118,73147,1106,0,26,39,answered,,gpt41mini_tier3_r2.json
+gpt-4.1-mini,3,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,29.702218900001753,41742,870,0,20,33,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,20.91762480000034,26427,744,0,13,26,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,insufficient information,False,False,3.9522340999974404,3038,189,0,3,9,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,28.104863299999124,40560,854,0,19,32,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,23.65354589999697,41433,765,0,13,26,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,19.914712599998893,30930,510,0,18,24,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,12.191801300003135,26254,436,0,10,17,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12798,False,False,18.52548790000219,34157,672,0,11,24,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,19.434407999997347,31740,510,0,18,24,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12798,False,False,29.145789800000784,47883,938,0,20,33,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12798,False,False,26.086223099999188,65946,904,0,19,32,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12798,False,False,40.19969249999849,94408,1200,0,34,47,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12891,True,False,40.69697750000341,100688,1408,0,22,50,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12798,False,False,28.58189349999884,48391,914,0,20,33,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12798,False,False,31.8230962000016,89144,978,0,24,37,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12798,False,False,28.998707899998408,73367,912,0,20,33,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12891,True,False,34.5314670000007,71930,1086,0,27,40,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12891,True,False,34.45381759999873,74120,1423,0,20,48,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12915,True,False,28.651279899997462,51218,875,0,19,32,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,33.70394050000323,68909,1036,0,26,39,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,34.79238059999989,137406,1249,0,25,60,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,12915,True,False,28.886260700001003,75201,965,0,19,32,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12915,True,False,17.934375299999374,18168,764,0,11,32,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,32.84793420000278,78176,1144,0,20,41,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,30.090198000001692,76968,969,0,19,32,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,30.185132200000226,55160,1015,0,19,32,answered,,gpt41mini_tier3_r3.json
+gpt-4.1-mini,3,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,36.26837749999686,106531,1093,0,26,39,answered,,gpt41mini_tier3_r3.json
+Haiku 4.5,1,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,11.931869799998822,28975,1028,0,10,16,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,14.078000900000916,28954,1028,0,10,16,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,14.757983999999851,28924,1008,0,10,16,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,12.161835399998381,35476,761,0,10,9,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,13.857237999996869,32360,1070,0,11,16,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,17.00993010000093,35531,758,0,10,9,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,14.843399900000804,37270,849,0,10,9,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,12.259249599999748,36728,794,0,10,9,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,12.721553200000926,36557,834,0,10,9,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12891,True,False,29.67914159999782,86707,2344,0,19,32,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12891,True,False,30.84630140000081,97887,2011,0,19,25,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12891,True,False,29.326409199999034,62730,1735,0,18,24,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12891,True,False,33.40453019999768,88386,2279,0,19,32,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12891,True,False,30.708087000002706,94098,1857,0,19,25,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12891,True,False,31.588082599999325,93158,1867,0,19,25,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12891,True,False,26.132761600001686,66444,1782,0,18,24,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12915,False,False,23.8239152999995,65953,1736,0,18,24,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12891,True,False,32.74664860000121,101584,2186,0,19,25,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12915,True,False,28.779113199998392,98821,1719,0,19,25,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,26.601325999999972,99333,1773,0,19,25,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,25.409762900002534,98173,1574,0,19,25,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,12915,True,False,25.21054749999894,102007,1817,0,19,25,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12915,True,False,29.444053299997904,100865,1795,0,19,25,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,33.90709739999875,125558,2225,0,20,33,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,28.69142819999979,104061,1845,0,19,25,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,24.138134500000888,95111,1637,0,19,21,answered,,haiku_tier3_r1.json
+Haiku 4.5,1,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,26.98263240000233,102675,1773,0,19,25,answered,,haiku_tier3_r1.json
+Haiku 4.5,2,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,13.561812399999326,37221,798,0,11,10,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,14.86931259999983,28861,1016,0,10,16,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,12.981217799999285,34489,724,0,10,9,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,12.446216299998923,38472,834,0,11,10,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,15.331602900001599,29798,1032,0,10,16,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,13.184015200000431,35395,736,0,10,9,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,13.4730739000006,31335,1109,0,10,16,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,14.840317700000014,36710,818,0,10,9,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,16.976964500001486,41110,1223,0,11,12,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12891,True,False,28.24685739999768,72237,2009,0,19,25,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12891,True,False,29.574425200000405,98259,2108,0,19,25,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12891,True,False,30.741508899998735,97725,2007,0,19,25,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12891,True,False,31.370087300001614,99513,1994,0,19,25,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12891,True,False,24.932152999997925,93223,1861,0,19,25,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12891,True,False,29.648212399999466,98832,2033,0,19,25,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12891,True,False,26.927306900000985,66525,1788,0,18,24,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12891,True,False,32.62591500000053,90300,2362,0,19,32,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12891,True,False,30.739323399997375,97728,2168,0,19,24,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12915,True,False,24.27113300000201,99433,1763,0,19,25,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,26.3817048000019,98069,1709,0,19,25,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,23.344185500001913,99243,1732,0,19,25,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,12915,True,False,21.75525960000232,92579,1460,0,19,21,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12915,True,False,26.797018799999933,100665,1765,0,19,25,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,23.143742200001725,93891,1633,0,19,21,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,58.56272059999901,109747,1924,0,20,25,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,30.18980720000036,124459,2262,0,20,32,answered,,haiku_tier3_r2.json
+Haiku 4.5,2,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,27.76148209999883,112329,2154,0,19,30,answered,,haiku_tier3_r2.json
+Haiku 4.5,3,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,12.414778999998816,34336,690,0,10,9,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,15.965887300000759,37301,832,0,11,10,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,11.987325399997644,29074,1034,0,10,16,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,21.080297199994675,39728,851,0,11,11,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,13.580817699999898,22473,732,0,10,9,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,11.768681200002902,35538,767,0,10,9,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,15.429999300002237,37060,843,0,10,9,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,14.966420600001584,31107,1069,0,10,16,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,27.389698300001328,41749,1224,0,11,12,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12891,True,False,21.591433299996424,55468,1867,0,12,25,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12891,True,False,30.318954599999415,98387,2071,0,19,25,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12891,True,False,21.53234529999463,72948,1428,0,18,17,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12891,True,False,29.689412899999297,99373,1982,0,19,25,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12891,True,False,27.854620199999772,93267,1904,0,19,25,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12891,True,False,30.16301999999996,99500,2066,0,19,25,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12891,True,False,31.640452200001164,116172,2371,0,20,32,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12891,True,False,31.437742699999944,90756,2348,0,19,32,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12891,True,False,36.60466580000502,102435,2240,0,19,25,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12915,True,False,30.555769300000975,104541,1883,0,19,25,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,29.15825799999584,99021,1877,0,19,24,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,29.53878640000039,104621,1820,0,20,26,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,12915,True,False,34.40996489999816,101930,1810,0,19,25,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12915,True,False,29.86356369999703,124934,2226,0,20,33,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,30.839612299998407,108327,2058,0,19,25,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,26.455123400002776,95980,1620,0,19,21,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,26.992378899994947,102731,1743,0,19,25,answered,,haiku_tier3_r3.json
+Haiku 4.5,3,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,23.695629599998938,103028,1774,0,19,25,answered,,haiku_tier3_r3.json
+o4-mini,1,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,18.224607899999683,22833,1099,768,11,10,answered,,o4mini_tier3_r1.json
+o4-mini,1,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,16.115967900001124,21702,754,448,10,9,answered,,o4mini_tier3_r1.json
+o4-mini,1,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,14.733444899997266,21762,882,576,10,9,answered,,o4mini_tier3_r1.json
+o4-mini,1,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,11.502982899997733,22642,748,448,10,9,answered,,o4mini_tier3_r1.json
+o4-mini,1,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,12.733169799997995,22482,946,640,10,9,answered,,o4mini_tier3_r1.json
+o4-mini,1,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,17.081351000000723,22593,1137,832,10,9,answered,,o4mini_tier3_r1.json
+o4-mini,1,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,20.71113929999774,17128,1343,960,13,12,answered,,o4mini_tier3_r1.json
+o4-mini,1,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,16.38174540000182,23433,1073,768,10,9,answered,,o4mini_tier3_r1.json
+o4-mini,1,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,17.721454700000322,16512,761,384,13,12,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12891,True,False,31.41894400000092,47186,2767,2176,18,17,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12891,True,False,26.773390800000925,47077,1796,1216,18,17,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12891,True,False,27.089725999998336,47113,2058,1472,18,17,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12891,True,False,33.365287999997236,50430,2633,1984,19,18,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12891,True,False,20.735695899998973,28759,1860,1472,12,11,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12891,True,False,38.53450190000149,32887,3241,2560,21,20,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12891,True,False,21.623862600001303,23968,2476,2112,10,9,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12891,True,False,27.00177110000004,50029,2238,1664,18,17,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12891,True,False,15.499181899998803,16989,1205,832,13,12,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12915,True,False,57.99608159999843,83090,5690,3904,28,27,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,32.868500999997195,53910,1990,1280,26,25,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12810,False,False,37.77181120000023,53835,3666,2304,18,17,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,12798,False,False,31.289525699998194,55675,2760,1408,18,17,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12855,False,False,36.847097300000314,52846,2663,1216,25,24,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,36.41514090000055,49786,2547,1856,25,24,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,37.33716370000184,52859,2362,1536,25,24,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,28.9880058000017,56811,2213,1536,18,17,answered,,o4mini_tier3_r1.json
+o4-mini,1,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,35.75246849999894,65923,3103,2368,20,19,answered,,o4mini_tier3_r1.json
+o4-mini,2,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,15.289199399998324,24348,1042,704,11,10,answered,,o4mini_tier3_r2.json
+o4-mini,2,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,15.609449600000517,21702,1208,896,10,9,answered,,o4mini_tier3_r2.json
+o4-mini,2,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,13.45209270000123,21753,1003,704,10,9,answered,,o4mini_tier3_r2.json
+o4-mini,2,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,13.969578799998999,22633,683,384,10,9,answered,,o4mini_tier3_r2.json
+o4-mini,2,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,12.110886200000095,22482,1010,704,10,9,answered,,o4mini_tier3_r2.json
+o4-mini,2,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,14.09629539999878,15927,499,128,13,12,answered,,o4mini_tier3_r2.json
+o4-mini,2,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,19.3779063999973,24666,1421,960,17,16,answered,,o4mini_tier3_r2.json
+o4-mini,2,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,13.998482400002104,23442,1144,832,10,9,answered,,o4mini_tier3_r2.json
+o4-mini,2,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,30.593933000000106,24297,3415,3072,11,10,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12891,True,False,32.33810820000144,42013,1421,704,25,24,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12891,True,False,26.796352500001376,47077,1994,1408,18,17,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12891,True,False,23.349968099999387,20184,1540,1088,16,15,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12891,True,False,32.70989759999793,54248,2558,1920,20,19,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12891,True,False,44.261208000003535,55597,3344,2496,30,29,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12891,True,False,27.87987459999931,54308,2530,2048,15,14,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12891,True,False,41.38109000000259,54477,4331,3648,19,18,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12891,True,False,26.36051690000022,36334,2408,1920,14,13,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12891,True,False,33.00217160000102,44269,2387,1664,25,24,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12810,False,False,33.51935830000002,55754,2756,1472,19,18,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12938,False,False,47.18811889999779,50925,4087,2496,25,24,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12938,False,False,31.882991300000867,53734,2829,1408,18,17,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,12855,False,False,33.45953720000034,55595,2843,1408,18,17,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12915,True,False,33.28725719999784,53206,2017,1344,25,24,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12855,False,False,33.36259919999793,55124,2749,1280,18,17,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12891,False,False,47.22270319999734,61437,5146,3648,19,18,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,37.06392000000051,55586,2118,1280,25,24,answered,,o4mini_tier3_r2.json
+o4-mini,2,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,34.401117800000065,56672,2608,1920,18,17,answered,,o4mini_tier3_r2.json
+o4-mini,3,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,17.77118760000303,21712,1266,960,10,9,answered,,o4mini_tier3_r3.json
+o4-mini,3,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,15.169063899997127,14757,685,320,13,12,answered,,o4mini_tier3_r3.json
+o4-mini,3,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,13.744864399999642,21762,946,640,10,9,answered,,o4mini_tier3_r3.json
+o4-mini,3,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,19.384964000000764,22642,1272,960,10,9,answered,,o4mini_tier3_r3.json
+o4-mini,3,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,12.833935700000438,22482,748,448,10,9,answered,,o4mini_tier3_r3.json
+o4-mini,3,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,14.490316999999777,15927,883,512,13,12,answered,,o4mini_tier3_r3.json
+o4-mini,3,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,19.021174900000915,24781,1285,960,11,10,answered,,o4mini_tier3_r3.json
+o4-mini,3,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,12.508906099999876,23442,754,448,10,9,answered,,o4mini_tier3_r3.json
+o4-mini,3,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,15.384259100002964,23052,946,640,10,9,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12891,True,False,30.46862020000117,25722,2082,1472,18,17,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12891,True,False,29.125793199997133,47077,2052,1472,18,17,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12891,True,False,25.33872650000194,31584,1903,1472,14,13,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12891,True,False,31.459610199999588,44013,1689,960,25,24,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12891,True,False,36.75730669999757,46250,1772,1024,26,25,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12891,True,False,28.711795499999425,41160,2680,2176,16,15,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12891,True,False,34.46293639999931,46388,2655,1920,25,24,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12891,True,False,19.643358299999818,23778,1896,1536,10,9,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12891,True,False,21.685953100000916,23478,2349,1984,10,9,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12915,True,False,30.81412790000104,53908,2470,1792,18,17,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,43.07270720000088,51531,2017,1344,25,24,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,89.89521740000055,63177,6114,5376,20,19,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,12810,False,False,51.82788939999955,61650,3798,2304,20,19,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12915,True,False,50.46304550000059,50072,3810,2240,24,23,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,31.396144399997866,55342,2449,1920,18,17,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12810,False,False,32.707290599999396,59727,2554,1856,19,18,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,32.57692689999749,61315,2581,1856,19,18,answered,,o4mini_tier3_r3.json
+o4-mini,3,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12891,False,False,42.454391700001,75470,3082,1728,23,22,answered,,o4mini_tier3_r3.json
+Opus 4.7,1,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,22.045803199995134,29277,842,0,10,9,answered,,opus_tier3_r1.json
+Opus 4.7,1,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,22.526796099999046,29107,856,0,10,9,answered,,opus_tier3_r1.json
+Opus 4.7,1,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,22.566934800001036,33549,1008,0,10,12,answered,,opus_tier3_r1.json
+Opus 4.7,1,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,20.724421699997038,34329,902,0,11,10,answered,,opus_tier3_r1.json
+Opus 4.7,1,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,25.362952399998903,33970,911,0,11,10,answered,,opus_tier3_r1.json
+Opus 4.7,1,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,26.277076400001533,30649,853,0,10,9,answered,,opus_tier3_r1.json
+Opus 4.7,1,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,22.520172500000626,32212,873,0,10,9,answered,,opus_tier3_r1.json
+Opus 4.7,1,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,34.677785799998674,33572,923,0,10,10,answered,,opus_tier3_r1.json
+Opus 4.7,1,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,24.19857260000572,33103,898,0,10,10,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12891,True,False,35.96271379999962,46395,1344,0,14,13,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12891,True,False,51.31951919999847,65526,1687,0,18,17,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12891,True,False,46.78340329999628,65814,1830,0,18,17,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12891,True,False,47.8498483000003,68266,1720,0,18,17,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12915,False,False,47.205433499999344,68280,1963,0,18,17,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12891,True,False,52.87491160000354,67455,1734,0,18,17,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12891,True,False,51.75543099999777,76523,1800,0,19,18,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12915,False,False,47.92755020000186,70469,1819,0,18,17,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12891,True,False,33.308408900004,49217,1316,0,14,13,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12915,True,False,43.3302016000016,72484,1463,0,18,17,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,41.66781590000028,77329,1538,0,19,18,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,39.198870699998224,72652,1460,0,18,17,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,12915,True,False,41.81722760000412,75708,1461,0,18,17,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12915,True,False,40.47744459999376,74160,1461,0,18,17,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,46.25306740000087,74916,1461,0,18,17,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,44.13052410000091,78424,1463,0,18,17,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,45.714025799999945,77436,1465,0,18,17,answered,,opus_tier3_r1.json
+Opus 4.7,1,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,43.77212310000323,76842,1461,0,18,17,answered,,opus_tier3_r1.json
+Opus 4.7,2,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,24.05191950000153,30933,898,0,10,10,answered,,opus_tier3_r2.json
+Opus 4.7,2,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,23.953900200001954,29116,833,0,10,9,answered,,opus_tier3_r2.json
+Opus 4.7,2,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,27.27477209999779,30858,908,0,10,10,answered,,opus_tier3_r2.json
+Opus 4.7,2,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,23.25175329999911,34329,902,0,11,10,answered,,opus_tier3_r2.json
+Opus 4.7,2,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,27.49333409999963,30221,842,0,10,9,answered,,opus_tier3_r2.json
+Opus 4.7,2,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,27.07224189999397,30658,841,0,10,9,answered,,opus_tier3_r2.json
+Opus 4.7,2,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,24.25561529999686,33850,921,0,10,10,answered,,opus_tier3_r2.json
+Opus 4.7,2,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,24.11134879999736,31979,875,0,10,9,answered,,opus_tier3_r2.json
+Opus 4.7,2,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,23.816137699999672,31519,907,0,10,9,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12891,True,False,45.184793000000354,65891,1744,0,18,17,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12915,False,False,46.47273380000115,69314,2032,0,18,18,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12915,False,False,47.32530560000305,65526,1676,0,18,17,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12891,True,False,36.87184170000546,48147,1372,0,14,13,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12891,True,False,47.261973699998634,68324,1874,0,18,17,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12891,True,False,46.125718999996025,49852,1442,0,14,14,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12891,True,False,44.84558560000005,71136,1884,0,18,17,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12891,True,False,52.057120999998006,76249,1825,0,19,18,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12891,True,False,51.05880679999973,74945,1891,0,19,18,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12915,True,False,44.80373779999354,72450,1461,0,18,17,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,38.081906399995205,72234,1465,0,18,17,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,44.9094299999997,75797,1515,0,18,18,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,12915,True,False,41.312975100001495,75708,1461,0,18,17,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12915,True,False,42.053526300005615,74126,1459,0,18,17,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,47.706494300000486,80201,1539,0,19,18,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,40.98433340000338,78492,1467,0,18,17,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,47.48697759999777,77436,1461,0,18,17,answered,,opus_tier3_r2.json
+Opus 4.7,2,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,44.644732400003704,76842,1462,0,18,17,answered,,opus_tier3_r2.json
+Opus 4.7,3,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,28.700407800002722,31014,907,0,10,10,answered,,opus_tier3_r3.json
+Opus 4.7,3,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,23.010018399996625,30817,894,0,10,10,answered,,opus_tier3_r3.json
+Opus 4.7,3,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,28.81964250000601,33549,1007,0,10,12,answered,,opus_tier3_r3.json
+Opus 4.7,3,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,21.427332799998112,34339,903,0,11,10,answered,,opus_tier3_r3.json
+Opus 4.7,3,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,23.68439880000369,34150,934,0,11,10,answered,,opus_tier3_r3.json
+Opus 4.7,3,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,23.226476099996944,32179,882,0,10,10,answered,,opus_tier3_r3.json
+Opus 4.7,3,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,23.38846480000211,32194,865,0,10,9,answered,,opus_tier3_r3.json
+Opus 4.7,3,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,29.984954100000323,34931,1004,0,10,11,answered,,opus_tier3_r3.json
+Opus 4.7,3,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,23.86050410000462,33148,903,0,10,10,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12891,True,False,44.32331770000019,65880,1720,0,18,17,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12915,False,False,43.377868900002795,65537,1744,0,18,17,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12891,True,False,48.16879450000124,65851,1792,0,18,17,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12915,False,False,47.99302600000374,68927,2170,0,18,17,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12891,True,False,44.73500339999737,68352,1876,0,18,17,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12915,False,False,44.305868600000395,70312,1878,0,18,18,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12915,False,False,51.351140300001134,71504,2038,0,18,17,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12915,False,False,44.6589204999982,70487,1771,0,18,17,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12891,True,False,52.378742100001546,72976,1888,0,18,18,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12915,True,False,58.50168490000215,72450,1471,0,18,17,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,43.1250510999962,72234,1461,0,18,17,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,49.539835600000515,75797,1518,0,18,18,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,12915,True,False,43.492651200002,75708,1461,0,18,17,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12915,True,False,42.2179116000043,74412,1480,0,18,17,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,45.23817070000223,80183,1538,0,19,18,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,43.670401800001855,78424,1464,0,18,17,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,45.80496159999893,77419,1460,0,18,17,answered,,opus_tier3_r3.json
+Opus 4.7,3,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,47.76612549999845,76842,1461,0,18,17,answered,,opus_tier3_r3.json
+Sonnet 4.6,1,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,27.826502999996592,23366,832,0,10,10,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,27.82445149999694,28815,1008,0,10,16,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,24.29905839999992,28987,1021,0,10,16,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,23.37077120000322,35500,824,0,10,9,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,28.677827600004093,29788,1182,0,10,16,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,27.00827379999828,35635,854,0,10,9,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,24.528104800003348,36842,917,0,10,9,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,26.828391700000793,36575,920,0,10,9,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,37.74732769999537,41452,1613,0,11,13,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12891,True,False,40.58029400000669,73254,1484,0,18,17,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12891,True,False,55.55860219999886,86583,2346,0,19,32,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12891,True,False,55.65433099999791,86531,2318,0,19,32,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12891,True,False,42.556842900004995,74992,1513,0,18,17,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12891,True,False,51.339835500002664,100073,2159,0,19,25,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12915,False,False,45.75082470000052,64308,1914,0,18,24,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12891,True,False,41.04460790000303,77068,1535,0,18,17,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12891,True,False,44.58236389999365,78020,1623,0,18,17,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12891,True,False,43.840411800003494,75943,1687,0,18,17,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12915,True,False,44.05791380000301,98462,1776,0,18,24,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,43.55466200000228,70413,1639,0,18,24,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,50.04753599999822,70724,1697,0,18,24,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,12915,True,False,36.25345880000532,82072,1322,0,18,17,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12915,True,False,48.92280949999986,107679,2078,0,19,25,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,42.17325189999974,71045,1538,0,18,24,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,39.27881940000225,85038,1328,0,18,17,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,49.86705109999457,109991,2084,0,19,25,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,1,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,42.294948299997486,85317,1534,0,18,17,answered,,sonnet_tier3_r1.json
+Sonnet 4.6,2,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,26.363467599992873,34776,786,0,10,9,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,23.421186200001102,28834,1010,0,10,16,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,30.12863120000111,28984,1033,0,10,16,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,24.464545100003306,35533,854,0,10,9,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,23.769433699999354,35345,867,0,10,9,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,22.966300000000047,33250,860,0,10,12,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,26.751434099998733,35208,1279,0,11,17,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,27.70466529999976,36395,861,0,10,9,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,35.05964190000668,41339,1745,0,11,13,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12891,True,False,43.953239599999506,62966,1783,0,18,24,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12891,True,False,48.186043900001096,80523,2257,0,18,31,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12891,True,False,55.16813499999989,86971,2357,0,19,32,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12891,True,False,45.798428900001454,75126,1547,0,18,17,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12891,True,False,46.51915259999805,65174,1979,0,18,24,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12891,True,False,58.59517269999924,99221,2211,0,19,25,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12891,True,False,45.9440947999974,67044,1863,0,18,24,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12891,True,False,44.64433540000027,77708,1615,0,18,17,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12891,True,False,51.723530199997185,101112,2213,0,19,25,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12915,True,False,46.01653260000603,69285,1525,0,18,24,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,54.711178800003836,128539,2336,0,19,32,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,44.37144270000135,104554,1814,0,19,25,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,12915,True,False,38.956229900002654,83485,1450,0,18,17,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12915,True,False,54.88934409999638,96678,2365,0,19,32,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,51.467517700002645,130970,2348,0,19,32,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,47.916086899997026,107839,1812,0,18,24,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,52.88809210000181,110328,2097,0,19,25,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,2,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,56.54105479999998,109346,2030,0,19,25,answered,,sonnet_tier3_r2.json
+Sonnet 4.6,3,first-not-new,LOW,A,T3-first-not-new-LOW-A,12891,12891,True,False,20.377563299996837,21676,730,0,10,9,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,first-not-new,LOW,B,T3-first-not-new-LOW-B,12891,12891,True,False,21.451358499994967,34419,736,0,10,9,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,first-not-new,LOW,C,T3-first-not-new-LOW-C,12891,12891,True,False,22.17687940000178,29019,1023,0,10,16,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,first-not-new,MED,A,T3-first-not-new-MED-A,12891,12891,True,False,24.044415900003514,35481,823,0,10,9,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,first-not-new,MED,B,T3-first-not-new-MED-B,12891,12891,True,False,27.46884819999832,35497,885,0,10,9,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,first-not-new,MED,C,T3-first-not-new-MED-C,12891,12891,True,False,25.869105399993714,46782,1041,0,10,16,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,first-not-new,HIGH,A,T3-first-not-new-HIGH-A,12891,12891,True,False,24.72003340000083,26416,1052,0,10,11,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,first-not-new,HIGH,B,T3-first-not-new-HIGH-B,12891,12891,True,False,30.101022099996044,36590,965,0,10,9,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,first-not-new,HIGH,C,T3-first-not-new-HIGH-C,12891,12891,True,False,38.60037410000223,41412,1559,0,11,13,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-worn,LOW,A,T3-argmax-worn-LOW-A,12891,12891,True,False,50.64314790000208,87140,2362,0,19,32,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-worn,LOW,B,T3-argmax-worn-LOW-B,12891,12891,True,False,54.40523299999768,80410,2247,0,18,31,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-worn,LOW,C,T3-argmax-worn-LOW-C,12891,12891,True,False,53.18292140000267,86531,2324,0,19,32,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-worn,MED,A,T3-argmax-worn-MED-A,12891,12891,True,False,50.2923512999987,99618,2069,0,19,25,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-worn,MED,B,T3-argmax-worn-MED-B,12891,12891,True,False,70.58250860000408,122173,2474,0,19,32,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-worn,MED,C,T3-argmax-worn-MED-C,12891,12891,True,False,45.58268769999995,64737,1930,0,18,24,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-worn,HIGH,A,T3-argmax-worn-HIGH-A,12891,12891,True,False,52.7462474999993,77362,1549,0,18,17,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-worn,HIGH,B,T3-argmax-worn-HIGH-B,12891,12891,True,False,44.44888230000652,76932,1564,0,18,17,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-worn,HIGH,C,T3-argmax-worn-HIGH-C,12891,12891,True,False,49.743939399995725,75846,1670,0,18,17,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-lvdt,LOW,A,T3-argmax-lvdt-LOW-A,12915,12915,True,False,36.206046800005424,79924,1248,0,18,17,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-lvdt,LOW,B,T3-argmax-lvdt-LOW-B,12915,12915,True,False,41.564540600003966,69627,1566,0,18,24,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-lvdt,LOW,C,T3-argmax-lvdt-LOW-C,12915,12915,True,False,49.42396519999602,93582,2101,0,19,32,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-lvdt,MED,A,T3-argmax-lvdt-MED-A,12915,12915,True,False,47.01461289999861,101607,1956,0,18,24,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-lvdt,MED,B,T3-argmax-lvdt-MED-B,12915,12915,True,False,42.308409099998244,103835,1760,0,18,24,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-lvdt,MED,C,T3-argmax-lvdt-MED-C,12915,12915,True,False,44.94387070000084,104521,1748,0,18,24,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-lvdt,HIGH,A,T3-argmax-lvdt-HIGH-A,12915,12915,True,False,44.688960500003304,76821,1604,0,19,24,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-lvdt,HIGH,B,T3-argmax-lvdt-HIGH-B,12915,12915,True,False,56.84671360000357,108677,1867,0,19,25,answered,,sonnet_tier3_r3.json
+Sonnet 4.6,3,argmax-lvdt,HIGH,C,T3-argmax-lvdt-HIGH-C,12915,12915,True,False,53.19709280000097,102706,1968,0,18,24,answered,,sonnet_tier3_r3.json

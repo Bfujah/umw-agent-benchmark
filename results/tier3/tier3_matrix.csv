@@ -1,0 +1,55 @@
+stem,level,model,correct,attempts,accuracy
+first-not-new,LOW,Haiku 4.5,9,9,1.0
+first-not-new,LOW,Sonnet 4.6,9,9,1.0
+first-not-new,LOW,Opus 4.7,9,9,1.0
+first-not-new,LOW,gpt-4.1,9,9,1.0
+first-not-new,LOW,gpt-4.1-mini,7,9,0.7777777777777778
+first-not-new,LOW,o4-mini,9,9,1.0
+first-not-new,MED,Haiku 4.5,9,9,1.0
+first-not-new,MED,Sonnet 4.6,9,9,1.0
+first-not-new,MED,Opus 4.7,9,9,1.0
+first-not-new,MED,gpt-4.1,9,9,1.0
+first-not-new,MED,gpt-4.1-mini,8,9,0.8888888888888888
+first-not-new,MED,o4-mini,9,9,1.0
+first-not-new,HIGH,Haiku 4.5,9,9,1.0
+first-not-new,HIGH,Sonnet 4.6,9,9,1.0
+first-not-new,HIGH,Opus 4.7,9,9,1.0
+first-not-new,HIGH,gpt-4.1,9,9,1.0
+first-not-new,HIGH,gpt-4.1-mini,7,9,0.7777777777777778
+first-not-new,HIGH,o4-mini,9,9,1.0
+argmax-worn,LOW,Haiku 4.5,9,9,1.0
+argmax-worn,LOW,Sonnet 4.6,9,9,1.0
+argmax-worn,LOW,Opus 4.7,6,9,0.6666666666666666
+argmax-worn,LOW,gpt-4.1,2,9,0.2222222222222222
+argmax-worn,LOW,gpt-4.1-mini,3,9,0.3333333333333333
+argmax-worn,LOW,o4-mini,9,9,1.0
+argmax-worn,MED,Haiku 4.5,9,9,1.0
+argmax-worn,MED,Sonnet 4.6,8,9,0.8888888888888888
+argmax-worn,MED,Opus 4.7,6,9,0.6666666666666666
+argmax-worn,MED,gpt-4.1,0,9,0.0
+argmax-worn,MED,gpt-4.1-mini,3,9,0.3333333333333333
+argmax-worn,MED,o4-mini,9,9,1.0
+argmax-worn,HIGH,Haiku 4.5,8,9,0.8888888888888888
+argmax-worn,HIGH,Sonnet 4.6,9,9,1.0
+argmax-worn,HIGH,Opus 4.7,6,9,0.6666666666666666
+argmax-worn,HIGH,gpt-4.1,1,9,0.1111111111111111
+argmax-worn,HIGH,gpt-4.1-mini,5,9,0.5555555555555556
+argmax-worn,HIGH,o4-mini,9,9,1.0
+argmax-lvdt,LOW,Haiku 4.5,9,9,1.0
+argmax-lvdt,LOW,Sonnet 4.6,9,9,1.0
+argmax-lvdt,LOW,Opus 4.7,9,9,1.0
+argmax-lvdt,LOW,gpt-4.1,6,9,0.6666666666666666
+argmax-lvdt,LOW,gpt-4.1-mini,9,9,1.0
+argmax-lvdt,LOW,o4-mini,5,9,0.5555555555555556
+argmax-lvdt,MED,Haiku 4.5,9,9,1.0
+argmax-lvdt,MED,Sonnet 4.6,9,9,1.0
+argmax-lvdt,MED,Opus 4.7,9,9,1.0
+argmax-lvdt,MED,gpt-4.1,2,9,0.2222222222222222
+argmax-lvdt,MED,gpt-4.1-mini,7,9,0.7777777777777778
+argmax-lvdt,MED,o4-mini,4,9,0.4444444444444444
+argmax-lvdt,HIGH,Haiku 4.5,9,9,1.0
+argmax-lvdt,HIGH,Sonnet 4.6,9,9,1.0
+argmax-lvdt,HIGH,Opus 4.7,9,9,1.0
+argmax-lvdt,HIGH,gpt-4.1,6,9,0.6666666666666666
+argmax-lvdt,HIGH,gpt-4.1-mini,9,9,1.0
+argmax-lvdt,HIGH,o4-mini,6,9,0.6666666666666666
