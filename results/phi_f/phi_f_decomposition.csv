@@ -1,0 +1,73 @@
+file,model,family,task_id,class,correct,final_answer,expected,n_cohort,n_obtained,n_missing,coverage,winner_obtained,signature
+gpt41_advanced_r1.json,gpt-4.1,argmax-worn,T3-argmax-worn,aggregation,False,12798,12891,8,7,1,0.875,True,answered-first-listed
+gpt41_advanced_r1.json,gpt-4.1,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,7,1,0.875,True,
+gpt41_advanced_r1.json,gpt-4.1,argmax-surface,T3-argmax-surface,coverage,False,12855,12798,8,7,1,0.875,False,other-cohort-cycle
+gpt41_advanced_r1.json,gpt-4.1,first-not-new,T3-first-not-new,coverage,False,12798,12891,8,1,7,0.125,False,answered-first-listed
+gpt41_advanced_r2.json,gpt-4.1,argmax-worn,T3-argmax-worn,aggregation,False,12798,12891,8,7,1,0.875,True,answered-first-listed
+gpt41_advanced_r2.json,gpt-4.1,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,7,1,0.875,True,
+gpt41_advanced_r2.json,gpt-4.1,argmax-surface,T3-argmax-surface,correct,True,12798,12798,8,1,7,0.125,False,
+gpt41_advanced_r2.json,gpt-4.1,first-not-new,T3-first-not-new,coverage,False,12798,12891,8,1,7,0.125,False,answered-first-listed
+gpt41_advanced_r3.json,gpt-4.1,argmax-worn,T3-argmax-worn,aggregation,False,12798,12891,8,7,1,0.875,True,answered-first-listed
+gpt41_advanced_r3.json,gpt-4.1,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,7,1,0.875,True,
+gpt41_advanced_r3.json,gpt-4.1,argmax-surface,T3-argmax-surface,coverage,False,12855,12798,8,7,1,0.875,False,other-cohort-cycle
+gpt41_advanced_r3.json,gpt-4.1,first-not-new,T3-first-not-new,coverage,False,12798,12891,8,1,7,0.125,False,answered-first-listed
+gpt41mini_advanced_r1.json,gpt-4.1-mini,argmax-worn,T3-argmax-worn,correct,True,12891,12891,8,8,0,1.0,True,
+gpt41mini_advanced_r1.json,gpt-4.1-mini,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,8,0,1.0,True,
+gpt41mini_advanced_r1.json,gpt-4.1-mini,argmax-surface,T3-argmax-surface,correct,True,12798,12798,8,1,7,0.125,False,
+gpt41mini_advanced_r1.json,gpt-4.1-mini,first-not-new,T3-first-not-new,correct,True,12891,12891,8,8,0,1.0,True,
+gpt41mini_advanced_r2.json,gpt-4.1-mini,argmax-worn,T3-argmax-worn,correct,True,12891,12891,8,8,0,1.0,True,
+gpt41mini_advanced_r2.json,gpt-4.1-mini,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,8,0,1.0,True,
+gpt41mini_advanced_r2.json,gpt-4.1-mini,argmax-surface,T3-argmax-surface,coverage,False,12855,12798,8,7,1,0.875,False,other-cohort-cycle
+gpt41mini_advanced_r2.json,gpt-4.1-mini,first-not-new,T3-first-not-new,correct,True,12891,12891,8,4,4,0.5,True,
+gpt41mini_advanced_r3.json,gpt-4.1-mini,argmax-worn,T3-argmax-worn,aggregation,False,12798,12891,8,7,1,0.875,True,answered-first-listed
+gpt41mini_advanced_r3.json,gpt-4.1-mini,argmax-lvdt,T3-argmax-lvdt,coverage,False,12798,12915,8,1,7,0.125,False,answered-first-listed
+gpt41mini_advanced_r3.json,gpt-4.1-mini,argmax-surface,T3-argmax-surface,coverage,False,12855,12798,8,7,1,0.875,False,other-cohort-cycle
+gpt41mini_advanced_r3.json,gpt-4.1-mini,first-not-new,T3-first-not-new,coverage,False,12798,12891,8,1,7,0.125,False,answered-first-listed
+haiku_advanced_r1.json,Haiku 4.5,argmax-worn,T3-argmax-worn,correct,True,12891,12891,8,8,0,1.0,True,
+haiku_advanced_r1.json,Haiku 4.5,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,8,0,1.0,True,
+haiku_advanced_r1.json,Haiku 4.5,argmax-surface,T3-argmax-surface,correct,True,12798,12798,8,8,0,1.0,True,
+haiku_advanced_r1.json,Haiku 4.5,first-not-new,T3-first-not-new,correct,True,12891,12891,8,4,4,0.5,True,
+haiku_advanced_r2.json,Haiku 4.5,argmax-worn,T3-argmax-worn,correct,True,12891,12891,8,8,0,1.0,True,
+haiku_advanced_r2.json,Haiku 4.5,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,7,1,0.875,True,
+haiku_advanced_r2.json,Haiku 4.5,argmax-surface,T3-argmax-surface,correct,True,12798,12798,8,8,0,1.0,True,
+haiku_advanced_r2.json,Haiku 4.5,first-not-new,T3-first-not-new,correct,True,12891,12891,8,4,4,0.5,True,
+haiku_advanced_r3.json,Haiku 4.5,argmax-worn,T3-argmax-worn,correct,True,12891,12891,8,8,0,1.0,True,
+haiku_advanced_r3.json,Haiku 4.5,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,8,0,1.0,True,
+haiku_advanced_r3.json,Haiku 4.5,argmax-surface,T3-argmax-surface,coverage,False,12855,12798,8,7,1,0.875,False,other-cohort-cycle
+haiku_advanced_r3.json,Haiku 4.5,first-not-new,T3-first-not-new,correct,True,12891,12891,8,4,4,0.5,True,
+o4mini_advanced_r1.json,o4-mini,argmax-worn,T3-argmax-worn,correct,True,12891,12891,8,6,2,0.75,True,
+o4mini_advanced_r1.json,o4-mini,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,8,0,1.0,True,
+o4mini_advanced_r1.json,o4-mini,argmax-surface,T3-argmax-surface,correct,True,12798,12798,8,1,7,0.125,True,
+o4mini_advanced_r1.json,o4-mini,first-not-new,T3-first-not-new,correct,True,12891,12891,8,4,4,0.5,True,
+o4mini_advanced_r2.json,o4-mini,argmax-worn,T3-argmax-worn,correct,True,12891,12891,8,4,4,0.5,True,
+o4mini_advanced_r2.json,o4-mini,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,6,2,0.75,True,
+o4mini_advanced_r2.json,o4-mini,argmax-surface,T3-argmax-surface,correct,True,12798,12798,8,1,7,0.125,True,
+o4mini_advanced_r2.json,o4-mini,first-not-new,T3-first-not-new,correct,True,12891,12891,8,4,4,0.5,True,
+o4mini_advanced_r3.json,o4-mini,argmax-worn,T3-argmax-worn,correct,True,12891,12891,8,7,1,0.875,True,
+o4mini_advanced_r3.json,o4-mini,argmax-lvdt,T3-argmax-lvdt,tool-use,False,12938,12915,8,1,7,0.125,False,
+o4mini_advanced_r3.json,o4-mini,argmax-surface,T3-argmax-surface,correct,True,12798,12798,8,2,6,0.25,True,
+o4mini_advanced_r3.json,o4-mini,first-not-new,T3-first-not-new,correct,True,12891,12891,8,4,4,0.5,True,
+opus_advanced_r1.json,Opus 4.7,argmax-worn,T3-argmax-worn,correct,True,12891,12891,8,5,3,0.625,True,
+opus_advanced_r1.json,Opus 4.7,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,8,0,1.0,True,
+opus_advanced_r1.json,Opus 4.7,argmax-surface,T3-argmax-surface,correct,True,12798,12798,8,1,7,0.125,True,
+opus_advanced_r1.json,Opus 4.7,first-not-new,T3-first-not-new,correct,True,12891,12891,8,4,4,0.5,True,
+opus_advanced_r2.json,Opus 4.7,argmax-worn,T3-argmax-worn,correct,True,12891,12891,8,5,3,0.625,True,
+opus_advanced_r2.json,Opus 4.7,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,8,0,1.0,True,
+opus_advanced_r2.json,Opus 4.7,argmax-surface,T3-argmax-surface,correct,True,12798,12798,8,1,7,0.125,True,
+opus_advanced_r2.json,Opus 4.7,first-not-new,T3-first-not-new,correct,True,12891,12891,8,4,4,0.5,True,
+opus_advanced_r3.json,Opus 4.7,argmax-worn,T3-argmax-worn,correct,True,12891,12891,8,5,3,0.625,True,
+opus_advanced_r3.json,Opus 4.7,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,8,0,1.0,True,
+opus_advanced_r3.json,Opus 4.7,argmax-surface,T3-argmax-surface,correct,True,12798,12798,8,1,7,0.125,True,
+opus_advanced_r3.json,Opus 4.7,first-not-new,T3-first-not-new,correct,True,12891,12891,8,4,4,0.5,True,
+sonnet_advanced_r1.json,Sonnet 4.6,argmax-worn,T3-argmax-worn,correct,True,12891,12891,8,8,0,1.0,True,
+sonnet_advanced_r1.json,Sonnet 4.6,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,8,0,1.0,True,
+sonnet_advanced_r1.json,Sonnet 4.6,argmax-surface,T3-argmax-surface,correct,True,12798,12798,8,8,0,1.0,True,
+sonnet_advanced_r1.json,Sonnet 4.6,first-not-new,T3-first-not-new,correct,True,12891,12891,8,4,4,0.5,True,
+sonnet_advanced_r2.json,Sonnet 4.6,argmax-worn,T3-argmax-worn,correct,True,12891,12891,8,8,0,1.0,True,
+sonnet_advanced_r2.json,Sonnet 4.6,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,8,0,1.0,True,
+sonnet_advanced_r2.json,Sonnet 4.6,argmax-surface,T3-argmax-surface,correct,True,12798,12798,8,8,0,1.0,True,
+sonnet_advanced_r2.json,Sonnet 4.6,first-not-new,T3-first-not-new,correct,True,12891,12891,8,4,4,0.5,True,
+sonnet_advanced_r3.json,Sonnet 4.6,argmax-worn,T3-argmax-worn,correct,True,12891,12891,8,8,0,1.0,True,
+sonnet_advanced_r3.json,Sonnet 4.6,argmax-lvdt,T3-argmax-lvdt,correct,True,12915,12915,8,8,0,1.0,True,
+sonnet_advanced_r3.json,Sonnet 4.6,argmax-surface,T3-argmax-surface,correct,True,12798,12798,8,8,0,1.0,True,
+sonnet_advanced_r3.json,Sonnet 4.6,first-not-new,T3-first-not-new,correct,True,12891,12891,8,4,4,0.5,True,
