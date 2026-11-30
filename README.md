@@ -2,8 +2,9 @@
 
 Evaluation harness, task definitions, analysis scripts and anonymized agent trace logs for:
 
-> **Orchestration reliability and failure modes of tool-using large language model agents for manufacturing quality and maintenance decision support.**
-> Under review for NAMRC 55 (2027), Manufacturing Letters.
+> O. Ajenifujah, Z. Dong, B. Erol, H. Ghassemi-Armaki, A. Ozdemir, J. F. Arinez, J. A. Abell, C. Shao.
+> **Orchestration reliability and failure modes of tool-using LLM agents for manufacturing decision support.**
+> 55th SME North American Manufacturing Research Conference (NAMRC 55, 2027), Manufacturing Letters (under review).
 
 The benchmark wraps a fixed ultrasonic metal welding (UMW) diagnostic pipeline behind a tool interface. The pipeline consists of tool-condition and surface-condition classifiers plus deterministic sensor-summary routines. The benchmark measures whether LLM agents faithfully retrieve and combine the fixed tool outputs on batch-level decision tasks. Grading is exact match against a reference answer computed by code; no human or model judge is used.
 
@@ -57,7 +58,7 @@ Six API-hosted models were evaluated in July 2026, using pinned snapshots:
 - `gpt-4.1`
 - `gpt-4.1-mini`
 
-Budgets: 40 turns, 60 tool calls and 4,096 tokens per model call.
+Budgets: 40 turns, 60 tool calls and 4,096 output tokens per model call. Sampling parameters are left at each provider's defaults.
 
 ## Data availability
 
@@ -90,4 +91,14 @@ MIT (see `LICENSE`).
 
 ## Citation
 
-To be added once the paper is published.
+```
+@article{ajenifujah2027orchestration,
+  title   = {Orchestration reliability and failure modes of tool-using {LLM} agents for manufacturing decision support},
+  author  = {Ajenifujah, Olabode and Dong, Zhiqiao and Erol, Baris and Ghassemi-Armaki, Hassan and Ozdemir, Alp and Arinez, Jorge F. and Abell, Jeffrey A. and Shao, Chenhui},
+  journal = {Manufacturing Letters},
+  note    = {55th SME North American Manufacturing Research Conference (NAMRC 55), under review},
+  year    = {2027}
+}
+```
+
+Volume, pages and DOI will be added once the paper is published.
