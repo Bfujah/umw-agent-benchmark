@@ -1,0 +1,160 @@
+[
+  {
+    "task_id": "T1-tool-12855",
+    "question": "Determine the tool condition for cycle file <DATA_ROOT>\\UMW_Code\\Dataset\\12855.csv. Possible values: New, Worn, Damaged. Provide just the single-word verdict as your ANSWER.",
+    "final_answer": "New",
+    "expected_answer": "New",
+    "correct": true,
+    "latency_s": 4.4668034999631345,
+    "input_tokens": 2161,
+    "output_tokens": 58,
+    "tool_calls": [
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12855.csv"
+        }
+      },
+      {
+        "name": "classify",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      }
+    ],
+    "n_turns": 3,
+    "error": null
+  },
+  {
+    "task_id": "T1-surface-12810",
+    "question": "Determine the surface condition for cycle file <DATA_ROOT>\\UMW_Code\\Dataset\\12810.csv. Possible values: Clean, Polished, Contaminated. Provide just the single-word verdict as your ANSWER.",
+    "final_answer": "Polished",
+    "expected_answer": "Polished",
+    "correct": true,
+    "latency_s": 3.1725932999979705,
+    "input_tokens": 2170,
+    "output_tokens": 59,
+    "tool_calls": [
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12810.csv"
+        }
+      },
+      {
+        "name": "classify",
+        "input": {
+          "classifier": "surface_condition_classifier"
+        }
+      }
+    ],
+    "n_turns": 3,
+    "error": null
+  },
+  {
+    "task_id": "T1-tool-12938",
+    "question": "Determine the tool condition for cycle file <DATA_ROOT>\\UMW_Code\\Dataset\\12938.csv. Possible values: New, Worn, Damaged. Provide just the single-word verdict as your ANSWER.",
+    "final_answer": "Worn",
+    "expected_answer": "Worn",
+    "correct": true,
+    "latency_s": 3.2250616000965238,
+    "input_tokens": 2162,
+    "output_tokens": 59,
+    "tool_calls": [
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12938.csv"
+        }
+      },
+      {
+        "name": "classify",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      }
+    ],
+    "n_turns": 3,
+    "error": null
+  },
+  {
+    "task_id": "T2-sensor-12923",
+    "question": "For cycle file <DATA_ROOT>\\UMW_Code\\Dataset\\12923.csv, which of the four active sensors (Power, LVDT, AE, Microphone) carries the strongest signature by aggregated feature magnitude? Provide a single-word ANSWER naming the dominant sensor.",
+    "final_answer": "LVDT",
+    "expected_answer": "LVDT",
+    "correct": true,
+    "latency_s": 3.5593196999980137,
+    "input_tokens": 2320,
+    "output_tokens": 55,
+    "tool_calls": [
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12923.csv"
+        }
+      },
+      {
+        "name": "per_sensor_summary",
+        "input": {}
+      }
+    ],
+    "n_turns": 3,
+    "error": null
+  },
+  {
+    "task_id": "T2-cal-12912",
+    "question": "What is the average LODO honest-accuracy of the tool condition classifier on this dataset? You can use any cycle file (e.g. <DATA_ROOT>\\UMW_Code\\Dataset\\12912.csv) to retrieve the calibration metadata. Provide the value as a decimal (e.g. 0.85) as your ANSWER.",
+    "final_answer": "0.9220141489804411",
+    "expected_answer": "0.922",
+    "correct": true,
+    "latency_s": 5.3243136999662966,
+    "input_tokens": 6942,
+    "output_tokens": 82,
+    "tool_calls": [
+      {
+        "name": "list_dataset_files",
+        "input": {
+          "pattern": "*.csv"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12798.csv"
+        }
+      },
+      {
+        "name": "calibration",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      }
+    ],
+    "n_turns": 4,
+    "error": null
+  },
+  {
+    "task_id": "T2-sensor-12869",
+    "question": "For cycle file <DATA_ROOT>\\UMW_Code\\Dataset\\12869.csv, which of the four active sensors (Power, LVDT, AE, Microphone) carries the strongest signature by aggregated feature magnitude? Provide a single-word ANSWER naming the dominant sensor.",
+    "final_answer": "LVDT",
+    "expected_answer": "LVDT",
+    "correct": true,
+    "latency_s": 2.8643700999673456,
+    "input_tokens": 2320,
+    "output_tokens": 55,
+    "tool_calls": [
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12869.csv"
+        }
+      },
+      {
+        "name": "per_sensor_summary",
+        "input": {}
+      }
+    ],
+    "n_turns": 3,
+    "error": null
+  }
+]

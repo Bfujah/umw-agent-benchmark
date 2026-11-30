@@ -1,0 +1,310 @@
+[
+  {
+    "task_id": "T3-argmax-worn",
+    "question": "Among these cycle files in <DATA_ROOT>\\UMW_Code\\Dataset, which one has the highest tool-classifier probability for the Worn class? Cycles to consider: 12798, 12810, 12855, 12891, 12915, 12923, 12938, 12970. Provide just the cycle number as your ANSWER (e.g. 12798).",
+    "final_answer": "insufficient information",
+    "expected_answer": "12891",
+    "correct": false,
+    "latency_s": 24.283847199985757,
+    "input_tokens": 53998,
+    "output_tokens": 1589,
+    "tool_calls": [
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12798.csv"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12810.csv"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12855.csv"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12891.csv"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12915.csv"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12923.csv"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12938.csv"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12970.csv"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12798.csv"
+        }
+      },
+      {
+        "name": "per_class_probabilities",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12810.csv"
+        }
+      },
+      {
+        "name": "per_class_probabilities",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12855.csv"
+        }
+      },
+      {
+        "name": "per_class_probabilities",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12891.csv"
+        }
+      },
+      {
+        "name": "per_class_probabilities",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12915.csv"
+        }
+      },
+      {
+        "name": "per_class_probabilities",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12923.csv"
+        }
+      },
+      {
+        "name": "per_class_probabilities",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12938.csv"
+        }
+      },
+      {
+        "name": "per_class_probabilities",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      }
+    ],
+    "n_turns": 15,
+    "error": null
+  },
+  {
+    "task_id": "T3-compare-12798-12869",
+    "question": "Compare cycles 12798 and 12869 in <DATA_ROOT>\\UMW_Code\\Dataset. For each of the four active sensors (Power, LVDT, AE, Microphone), the per_sensor_summary tool returns a mean_z value. Which sensor has the largest absolute difference in mean_z between the two cycles? Provide a single-word ANSWER naming that sensor.",
+    "final_answer": "Microphone",
+    "expected_answer": "Microphone",
+    "correct": true,
+    "latency_s": 11.29794600000605,
+    "input_tokens": 13213,
+    "output_tokens": 812,
+    "tool_calls": [
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12798.csv"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12869.csv"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12798.csv"
+        }
+      },
+      {
+        "name": "per_sensor_summary",
+        "input": {}
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12869.csv"
+        }
+      },
+      {
+        "name": "per_sensor_summary",
+        "input": {}
+      }
+    ],
+    "n_turns": 6,
+    "error": null
+  },
+  {
+    "task_id": "T3-count-low-conf",
+    "question": "For each of these cycles in <DATA_ROOT>\\UMW_Code\\Dataset, run the tool classifier and check the confidence value of the predicted class. How many of these cycles have a tool-classifier confidence strictly below 0.99 for their predicted class? Cycles to consider: 12798, 12810, 12855, 12891, 12915, 12923, 12938, 12970. Provide just an integer as your ANSWER (e.g. 3).",
+    "final_answer": "0",
+    "expected_answer": "0",
+    "correct": true,
+    "latency_s": 19.069213300012052,
+    "input_tokens": 27926,
+    "output_tokens": 1500,
+    "tool_calls": [
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12798.csv"
+        }
+      },
+      {
+        "name": "classify",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      },
+      {
+        "name": "per_class_probabilities",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12810.csv"
+        }
+      },
+      {
+        "name": "classify",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12855.csv"
+        }
+      },
+      {
+        "name": "classify",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12891.csv"
+        }
+      },
+      {
+        "name": "classify",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12915.csv"
+        }
+      },
+      {
+        "name": "classify",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12923.csv"
+        }
+      },
+      {
+        "name": "classify",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12938.csv"
+        }
+      },
+      {
+        "name": "classify",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      },
+      {
+        "name": "load_cycle",
+        "input": {
+          "cycle_path": "<DATA_ROOT>\\UMW_Code\\Dataset\\12970.csv"
+        }
+      },
+      {
+        "name": "classify",
+        "input": {
+          "classifier": "tool_condition_classifier"
+        }
+      }
+    ],
+    "n_turns": 10,
+    "error": null
+  }
+]
