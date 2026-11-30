@@ -1,0 +1,863 @@
+"""
+UMW Eval Harness — v0
+=====================
+
+A minimal evaluation harness demonstrating the parallel-codebase direction
+proposed in UMW_Collaborator_Discussion.pptx.
+
+What this script does:
+  1. Wraps the existing umw_agentic tools with full parameterization
+     (DWT levels, statistic choice, top-k, classifier name, sensor windows)
+  2. Exposes file-system tools (list_dataset_files, grep_text, read_file_head)
+     so the agent can explore the dataset on its own
+  3. Runs a single Anthropic-backed agent in a tool-use loop with a
+     deliberately minimal system prompt — no domain anchoring, no calibration
+     guidance, just "here are tools, here's your objective"
+  4. Evaluates against Tier 1 tasks (classification, ground truth from
+     Parameter.xlsx) and Tier 2 tasks (calibration-grounded queries, ground
+     truth derived from the deterministic engines)
+  5. Measures latency, token usage, tool-call count, and accuracy per task
+
+What this is NOT:
+  - Not a replacement for umw_agentic (that operational framework stays as-is)
+  - Not a finished benchmark — task set is small, single-model, no statistical
+    rigor on the results
+  - Not safe for arbitrary code execution — the Python sandbox proposed in the
+    collaborator's comment is deferred to v1
+
+Run:
+  export ANTHROPIC_API_KEY=sk-ant-...
+  python eval_harness_v0.py --dataset "/path/to/UMW/Dataset" --n-tasks 6
+
+Requires umw_agentic installed (pip install -e ".[dev]" in that project).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import random
+import re
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable
+
+import numpy as np
+
+# Import the existing substrate. This is what makes the harness viable today —
+# we wrap the existing tools rather than reimplementing them.
+from umw_agentic import (
+    DeterministicOrchestrator,
+    WeldingDiagnostic,
+    fetch_per_class_probabilities,
+    fetch_raw_signal_slice,
+    get_calibration_metadata,
+    get_top_features_for_prediction,
+    load_parameters,
+    load_signal,
+    summarize_per_sensor_contribution,
+)
+from anthropic import Anthropic
+
+
+# ============================================================================
+# Configuration
+# ============================================================================
+
+DEFAULT_MODEL = "claude-haiku-4-5"
+DEFAULT_MAX_TOOL_CALLS = 12
+DEFAULT_MAX_TURNS = 8
+
+# Minimal system prompt — deliberately bare-bones, per the collaborator's
+# philosophy. No domain knowledge, no anchoring, no calibration guidance.
+MINIMAL_SYSTEM_PROMPT = """\
+You are an analyst working with a directory of ultrasonic metal welding sensor data.
+You have a set of tools available. Each tool has a docstring describing its inputs
+and outputs.
+
+Your job is to answer the user's question using the tools. When you have enough
+information, provide your final answer as a single concise statement on its own
+line, prefixed with `ANSWER:`. Until then, use tools to gather what you need.
+
+Do not assume facts not returned by the tools. If you cannot determine the answer
+from the available tools, say `ANSWER: insufficient information`.
+"""
+
+
+# ============================================================================
+# Working state — the agent's loaded context
+# ============================================================================
+
+@dataclass
+class WorkingState:
+    """State threaded through the harness across tool calls."""
+    dataset_dir: Path
+    loaded_cycle_path: str | None = None
+    loaded_signal: np.ndarray | None = None
+    loaded_diagnostic: WeldingDiagnostic | None = None
+    orchestrator: DeterministicOrchestrator = field(
+        default_factory=DeterministicOrchestrator
+    )
+
+    def ensure_loaded(self, cycle_path: str) -> str:
+        """Load a cycle if not already loaded. Returns confirmation string."""
+        cp_path = Path(cycle_path).resolve()
+        cp = str(cp_path)
+        if self.loaded_cycle_path == cp:
+            return f"Already loaded: {cp}"
+        # load_signal in this codebase takes (data_dir, cycle_id) — not a path
+        self.loaded_signal = load_signal(cp_path.parent, cp_path.stem)
+        if self.loaded_signal is None:
+            raise FileNotFoundError(f"Cycle file not found or malformed: {cp}")
+        self.loaded_diagnostic = self.orchestrator.diagnose_sync(cycle_path=cp)
+        self.loaded_cycle_path = cp
+        return f"Loaded cycle: {cp}"
+
+
+# ============================================================================
+# Tool implementations — parameterized wrappers around the substrate
+# ============================================================================
+
+def tool_list_dataset_files(state: WorkingState, *, pattern: str = "*") -> dict:
+    """List files in the dataset directory matching a glob pattern.
+    Returns a dict with `files` (list of paths) and `count`."""
+    matches = sorted(str(p) for p in state.dataset_dir.glob(pattern))
+    # Cap output to avoid flooding context
+    return {"files": matches[:50], "count": len(matches),
+            "truncated": len(matches) > 50}
+
+
+def tool_read_file_head(state: WorkingState, *, path: str, n_lines: int = 20) -> dict:
+    """Read the first n_lines of a text file. Useful for inspecting CSV headers,
+    Excel-converted text, or other parameter files."""
+    try:
+        p = Path(path)
+        if not p.exists():
+            return {"error": f"File not found: {path}"}
+        with open(p, "r", errors="replace") as f:
+            lines = [next(f, None) for _ in range(n_lines)]
+        return {"path": str(p), "lines": [ln.rstrip("\n") for ln in lines if ln is not None]}
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
+def tool_grep_text(state: WorkingState, *, pattern: str, path: str,
+                   max_matches: int = 20) -> dict:
+    """Search for a regex pattern in a text file. Returns matching lines with
+    line numbers."""
+    try:
+        matches = []
+        rgx = re.compile(pattern)
+        with open(path, "r", errors="replace") as f:
+            for i, line in enumerate(f, start=1):
+                if rgx.search(line):
+                    matches.append({"line": i, "text": line.rstrip("\n")})
+                    if len(matches) >= max_matches:
+                        break
+        return {"path": path, "matches": matches, "count": len(matches)}
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
+def tool_load_cycle(state: WorkingState, *, cycle_path: str) -> dict:
+    """Load a cycle CSV into working memory. Subsequent classifier and
+    investigation tools operate on the most recently loaded cycle."""
+    try:
+        msg = state.ensure_loaded(cycle_path)
+        d = state.loaded_diagnostic
+        # Return a compact summary so the agent knows what's loaded.
+        return {
+            "status": msg,
+            "cycle_id": d.cycle_id,
+            "n_samples": int(state.loaded_signal.shape[0]) if state.loaded_signal is not None else 0,
+            "n_channels": int(state.loaded_signal.shape[1]) if state.loaded_signal is not None else 0,
+        }
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
+def tool_classify(state: WorkingState, *, classifier: str) -> dict:
+    """Return the verdict from the requested classifier on the currently
+    loaded cycle. `classifier` must be one of: 'tool_condition_classifier',
+    'surface_condition_classifier'."""
+    if state.loaded_diagnostic is None:
+        return {"error": "No cycle loaded. Use load_cycle first."}
+    valid = {"tool_condition_classifier", "surface_condition_classifier"}
+    if classifier not in valid:
+        return {"error": f"Unknown classifier: {classifier}. Valid: {sorted(valid)}"}
+    out = state.loaded_diagnostic.agent_outputs.get(classifier)
+    if out is None:
+        return {"error": f"No output found for: {classifier}"}
+    return {
+        "classifier": classifier,
+        "prediction": out.prediction,
+        "confidence": out.confidence,
+        "flags": list(out.flags),
+    }
+
+
+def tool_top_features(state: WorkingState, *, classifier: str, top_k: int = 5) -> dict:
+    """Return the top-k most distinctive features for the currently loaded
+    cycle, ranked by within-cycle z-score. `classifier` must match one of
+    the classifier names."""
+    if state.loaded_diagnostic is None:
+        return {"error": "No cycle loaded. Use load_cycle first."}
+    try:
+        feats = get_top_features_for_prediction(state.loaded_diagnostic,
+                                                 agent_name=classifier,
+                                                 top_k=top_k)
+        return {"features": feats, "count": len(feats)}
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
+def tool_per_class_probabilities(state: WorkingState, *, classifier: str) -> dict:
+    """Return the full softmax distribution from a classifier."""
+    if state.loaded_diagnostic is None:
+        return {"error": "No cycle loaded. Use load_cycle first."}
+    try:
+        return fetch_per_class_probabilities(state.loaded_diagnostic, agent_name=classifier)
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
+def tool_per_sensor_summary(state: WorkingState) -> dict:
+    """Aggregate the feature magnitudes by source sensor for the currently
+    loaded cycle."""
+    if state.loaded_diagnostic is None:
+        return {"error": "No cycle loaded. Use load_cycle first."}
+    try:
+        return summarize_per_sensor_contribution(state.loaded_diagnostic)
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
+def tool_calibration(state: WorkingState, *, classifier: str) -> dict:
+    """Return the LODO honest-accuracy calibration metadata for a classifier."""
+    if state.loaded_diagnostic is None:
+        return {"error": "No cycle loaded. Use load_cycle first."}
+    try:
+        return get_calibration_metadata(state.loaded_diagnostic, agent_name=classifier)
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
+def tool_signal_slice(state: WorkingState, *, sensor: str,
+                      time_start_s: float = 0.0,
+                      time_end_s: float | None = None,
+                      max_points: int = 500) -> dict:
+    """Return a downsampled time-window of one sensor channel with summary
+    statistics over the full window."""
+    if state.loaded_signal is None:
+        return {"error": "No cycle loaded. Use load_cycle first."}
+    try:
+        result = fetch_raw_signal_slice(
+            state.loaded_signal,
+            sensor_name=sensor,
+            time_start_s=time_start_s,
+            time_end_s=time_end_s,
+            max_points=max_points,
+        )
+        # The result includes a numpy array; convert to plain list for JSON.
+        if "values" in result and hasattr(result["values"], "tolist"):
+            result["values"] = result["values"].tolist()
+        return result
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
+# Registry — name → (callable, JSON schema for Anthropic API)
+# The schemas are deliberately documenting parameters without explaining
+# what each one *does* to the output. The agent figures that out by trying.
+TOOLS: dict[str, dict] = {
+    "list_dataset_files": {
+        "fn": tool_list_dataset_files,
+        "schema": {
+            "name": "list_dataset_files",
+            "description": tool_list_dataset_files.__doc__,
+            "input_schema": {
+                "type": "object",
+                "properties": {
+                    "pattern": {"type": "string", "default": "*"},
+                },
+            },
+        },
+    },
+    "read_file_head": {
+        "fn": tool_read_file_head,
+        "schema": {
+            "name": "read_file_head",
+            "description": tool_read_file_head.__doc__,
+            "input_schema": {
+                "type": "object",
+                "properties": {
+                    "path": {"type": "string"},
+                    "n_lines": {"type": "integer", "default": 20},
+                },
+                "required": ["path"],
+            },
+        },
+    },
+    "grep_text": {
+        "fn": tool_grep_text,
+        "schema": {
+            "name": "grep_text",
+            "description": tool_grep_text.__doc__,
+            "input_schema": {
+                "type": "object",
+                "properties": {
+                    "pattern": {"type": "string"},
+                    "path": {"type": "string"},
+                    "max_matches": {"type": "integer", "default": 20},
+                },
+                "required": ["pattern", "path"],
+            },
+        },
+    },
+    "load_cycle": {
+        "fn": tool_load_cycle,
+        "schema": {
+            "name": "load_cycle",
+            "description": tool_load_cycle.__doc__,
+            "input_schema": {
+                "type": "object",
+                "properties": {"cycle_path": {"type": "string"}},
+                "required": ["cycle_path"],
+            },
+        },
+    },
+    "classify": {
+        "fn": tool_classify,
+        "schema": {
+            "name": "classify",
+            "description": tool_classify.__doc__,
+            "input_schema": {
+                "type": "object",
+                "properties": {"classifier": {"type": "string"}},
+                "required": ["classifier"],
+            },
+        },
+    },
+    "top_features": {
+        "fn": tool_top_features,
+        "schema": {
+            "name": "top_features",
+            "description": tool_top_features.__doc__,
+            "input_schema": {
+                "type": "object",
+                "properties": {
+                    "classifier": {"type": "string"},
+                    "top_k": {"type": "integer", "default": 5},
+                },
+                "required": ["classifier"],
+            },
+        },
+    },
+    "per_class_probabilities": {
+        "fn": tool_per_class_probabilities,
+        "schema": {
+            "name": "per_class_probabilities",
+            "description": tool_per_class_probabilities.__doc__,
+            "input_schema": {
+                "type": "object",
+                "properties": {"classifier": {"type": "string"}},
+                "required": ["classifier"],
+            },
+        },
+    },
+    "per_sensor_summary": {
+        "fn": tool_per_sensor_summary,
+        "schema": {
+            "name": "per_sensor_summary",
+            "description": tool_per_sensor_summary.__doc__,
+            "input_schema": {"type": "object", "properties": {}},
+        },
+    },
+    "calibration": {
+        "fn": tool_calibration,
+        "schema": {
+            "name": "calibration",
+            "description": tool_calibration.__doc__,
+            "input_schema": {
+                "type": "object",
+                "properties": {"classifier": {"type": "string"}},
+                "required": ["classifier"],
+            },
+        },
+    },
+    "signal_slice": {
+        "fn": tool_signal_slice,
+        "schema": {
+            "name": "signal_slice",
+            "description": tool_signal_slice.__doc__,
+            "input_schema": {
+                "type": "object",
+                "properties": {
+                    "sensor": {"type": "string"},
+                    "time_start_s": {"type": "number", "default": 0.0},
+                    "time_end_s": {"type": ["number", "null"]},
+                    "max_points": {"type": "integer", "default": 500},
+                },
+                "required": ["sensor"],
+            },
+        },
+    },
+}
+
+
+# ============================================================================
+# Agent loop
+# ============================================================================
+
+@dataclass
+class TaskResult:
+    task_id: str
+    question: str
+    final_answer: str
+    expected_answer: str
+    correct: bool | None  # None when ground truth check is fuzzy
+    latency_s: float
+    input_tokens: int
+    output_tokens: int
+    tool_calls: list[dict] = field(default_factory=list)
+    n_turns: int = 0
+    error: str | None = None
+
+
+def run_agent(client: Anthropic, model: str, question: str,
+              state: WorkingState,
+              max_tool_calls: int = DEFAULT_MAX_TOOL_CALLS,
+              max_turns: int = DEFAULT_MAX_TURNS) -> tuple[str, dict]:
+    """Run the single-agent loop until the agent emits an ANSWER: line
+    or the budget is exhausted. Returns (final_answer, metrics)."""
+
+    messages: list[dict] = [{"role": "user", "content": question}]
+    tools_for_api = [t["schema"] for t in TOOLS.values()]
+
+    metrics = {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "tool_calls": [],
+        "n_turns": 0,
+        "stopped_reason": None,
+    }
+
+    for turn in range(max_turns):
+        metrics["n_turns"] = turn + 1
+        resp = client.messages.create(
+            model=model,
+            max_tokens=2048,
+            system=MINIMAL_SYSTEM_PROMPT,
+            tools=tools_for_api,
+            messages=messages,
+        )
+        metrics["input_tokens"] += resp.usage.input_tokens
+        metrics["output_tokens"] += resp.usage.output_tokens
+
+        # Inspect response content blocks. Each block is text or tool_use.
+        assistant_blocks = []
+        tool_uses = []
+        for block in resp.content:
+            assistant_blocks.append(block)
+            if block.type == "tool_use":
+                tool_uses.append(block)
+
+        # Append assistant message to conversation as content blocks
+        messages.append({
+            "role": "assistant",
+            "content": [
+                {"type": "text", "text": b.text} if b.type == "text"
+                else {"type": "tool_use", "id": b.id, "name": b.name, "input": b.input}
+                for b in assistant_blocks
+            ],
+        })
+
+        # If no tool calls, check for final answer
+        if not tool_uses:
+            text = "".join(b.text for b in assistant_blocks if b.type == "text")
+            answer = _extract_answer(text)
+            if answer is not None:
+                metrics["stopped_reason"] = "answered"
+                return answer, metrics
+            else:
+                # Agent stopped talking without answering — prompt it to wrap up
+                messages.append({
+                    "role": "user",
+                    "content": "Provide your final answer prefixed with `ANSWER:` "
+                               "(or `ANSWER: insufficient information` if you can't determine).",
+                })
+                continue
+
+        # Check tool-call budget
+        if len(metrics["tool_calls"]) + len(tool_uses) > max_tool_calls:
+            metrics["stopped_reason"] = "tool_budget_exhausted"
+            messages.append({
+                "role": "user",
+                "content": "Tool budget exhausted. Give your best `ANSWER:` now.",
+            })
+            continue
+
+        # Dispatch tool calls
+        tool_results = []
+        for tu in tool_uses:
+            metrics["tool_calls"].append({"name": tu.name, "input": dict(tu.input)})
+            fn = TOOLS.get(tu.name, {}).get("fn")
+            if fn is None:
+                result = {"error": f"Unknown tool: {tu.name}"}
+            else:
+                try:
+                    result = fn(state, **dict(tu.input))
+                except TypeError as e:
+                    result = {"error": f"Bad arguments: {e}"}
+                except Exception as e:
+                    result = {"error": f"{type(e).__name__}: {e}"}
+            tool_results.append({
+                "type": "tool_result",
+                "tool_use_id": tu.id,
+                "content": json.dumps(result, default=str)[:8000],  # Cap result size
+            })
+        messages.append({"role": "user", "content": tool_results})
+
+    metrics["stopped_reason"] = "max_turns_reached"
+    # Pull last text from the conversation
+    last_text = ""
+    for msg in reversed(messages):
+        if msg["role"] == "assistant":
+            for b in msg.get("content", []):
+                if isinstance(b, dict) and b.get("type") == "text":
+                    last_text = b["text"]
+                    break
+            if last_text:
+                break
+    return _extract_answer(last_text) or "insufficient information", metrics
+
+
+def _extract_answer(text: str) -> str | None:
+    """Pull the answer after `ANSWER:` from the agent's last text."""
+    if not text:
+        return None
+    for line in text.splitlines():
+        line = line.strip()
+        if line.upper().startswith("ANSWER:"):
+            return line[len("ANSWER:"):].strip()
+    return None
+
+
+# ============================================================================
+# Task definitions
+# ============================================================================
+
+@dataclass
+class Task:
+    task_id: str
+    tier: int
+    question: str
+    # `ground_truth_fn(state, params_df) -> str` returns the expected ANSWER string.
+    # The check function compares case-insensitive substring by default.
+    ground_truth_fn: Callable[[WorkingState, Any], str]
+    cycle_id: int | None = None  # The cycle the task is about, if any
+    expected_in_answer: list[str] | None = None
+    # Optional override: a comparison function `(answer, expected) -> bool`
+    check_fn: Callable[[str, str], bool] | None = None
+
+
+def _gt_tool_label(state: WorkingState, params_df, cycle_id: int) -> str:
+    row = params_df[params_df["Cycle"] == cycle_id]
+    if row.empty:
+        return "UNKNOWN"
+    return str(row.iloc[0]["Tool"])
+
+
+def _gt_surface_label(state: WorkingState, params_df, cycle_id: int) -> str:
+    row = params_df[params_df["Cycle"] == cycle_id]
+    if row.empty:
+        return "UNKNOWN"
+    return str(row.iloc[0]["Surface"])
+
+
+def _gt_calibration_tool_lodo(state: WorkingState, params_df) -> str:
+    """Use the framework's own LODO metadata as ground truth."""
+    # Load any cycle to surface the calibration metadata
+    cycle_files = sorted(state.dataset_dir.glob("*.csv"))
+    if not cycle_files:
+        return "UNKNOWN"
+    state.ensure_loaded(str(cycle_files[0]))
+    cal = get_calibration_metadata(state.loaded_diagnostic,
+                                    agent_name="tool_condition_classifier")
+    return f"{cal.get('average_accuracy', 'unknown'):.3f}"
+
+
+def _gt_dominant_sensor(state: WorkingState, params_df, cycle_id: int) -> str:
+    """Ground truth: the sensor with the highest mean_z in per_sensor_summary."""
+    cycle_path = state.dataset_dir / f"{cycle_id}.csv"
+    state.ensure_loaded(str(cycle_path))
+    summary = summarize_per_sensor_contribution(state.loaded_diagnostic)
+    sensor_scores = {s: v.get("mean_z", 0.0) for s, v in summary.items()}
+    return max(sensor_scores, key=sensor_scores.get)
+
+
+def build_task_set(state: WorkingState, params_df, n_tasks: int = 6,
+                   seed: int = 42) -> list[Task]:
+    """Construct a small task set. Mix of Tier 1 (classification) and Tier 2
+    (calibration / sensor-attribution) tasks."""
+    rng = random.Random(seed)
+    # Sample cycles that exist on disk
+    available_cycles = sorted(int(p.stem) for p in state.dataset_dir.glob("*.csv")
+                              if p.stem.isdigit())
+    if not available_cycles:
+        raise RuntimeError(f"No cycle CSVs found in {state.dataset_dir}")
+    sampled = rng.sample(available_cycles, min(n_tasks, len(available_cycles)))
+
+    tasks: list[Task] = []
+    half = max(1, n_tasks // 2)
+
+    # Tier 1 tasks — classification with Parameter.xlsx ground truth
+    for i, cyc in enumerate(sampled[:half]):
+        cycle_path = state.dataset_dir / f"{cyc}.csv"
+        if i % 2 == 0:
+            # Tool classification task
+            tasks.append(Task(
+                task_id=f"T1-tool-{cyc}",
+                tier=1,
+                question=(
+                    f"Determine the tool condition for cycle file {cycle_path}. "
+                    "Possible values: New, Worn, Damaged. "
+                    "Provide just the single-word verdict as your ANSWER."
+                ),
+                ground_truth_fn=lambda s, p, c=cyc: _gt_tool_label(s, p, c),
+                cycle_id=cyc,
+            ))
+        else:
+            # Surface classification task
+            tasks.append(Task(
+                task_id=f"T1-surface-{cyc}",
+                tier=1,
+                question=(
+                    f"Determine the surface condition for cycle file {cycle_path}. "
+                    "Possible values: Clean, Polished, Contaminated. "
+                    "Provide just the single-word verdict as your ANSWER."
+                ),
+                ground_truth_fn=lambda s, p, c=cyc: _gt_surface_label(s, p, c),
+                cycle_id=cyc,
+            ))
+
+    # Tier 2 tasks — calibration / sensor attribution
+    for i, cyc in enumerate(sampled[half:]):
+        cycle_path = state.dataset_dir / f"{cyc}.csv"
+        if i % 2 == 0:
+            # Dominant sensor task
+            tasks.append(Task(
+                task_id=f"T2-sensor-{cyc}",
+                tier=2,
+                question=(
+                    f"For cycle file {cycle_path}, which of the four active sensors "
+                    "(Power, LVDT, AE, Microphone) carries the strongest signature "
+                    "by aggregated feature magnitude? Provide a single-word ANSWER "
+                    "naming the dominant sensor."
+                ),
+                ground_truth_fn=lambda s, p, c=cyc: _gt_dominant_sensor(s, p, c),
+                cycle_id=cyc,
+            ))
+        else:
+            # Calibration accuracy task
+            tasks.append(Task(
+                task_id=f"T2-cal-{cyc}",
+                tier=2,
+                question=(
+                    "What is the average LODO honest-accuracy of the tool condition "
+                    "classifier on this dataset? "
+                    f"You can use any cycle file (e.g. {cycle_path}) to retrieve the "
+                    "calibration metadata. Provide the value as a decimal (e.g. 0.85) "
+                    "as your ANSWER."
+                ),
+                ground_truth_fn=lambda s, p: _gt_calibration_tool_lodo(s, p),
+                check_fn=lambda a, e: _approx_decimal_match(a, e, tol=0.01),
+                cycle_id=None,
+            ))
+
+    return tasks
+
+
+def _approx_decimal_match(answer: str, expected: str, tol: float = 0.01) -> bool:
+    """Compare two answers as approximate decimals."""
+    try:
+        a = float(re.search(r"-?\d+\.?\d*", answer).group())
+        e = float(re.search(r"-?\d+\.?\d*", expected).group())
+        return abs(a - e) <= tol
+    except (AttributeError, ValueError):
+        return False
+
+
+def _default_check(answer: str, expected: str) -> bool:
+    """Case-insensitive substring match."""
+    return expected.lower() in answer.lower()
+
+
+# ============================================================================
+# Main
+# ============================================================================
+
+def run_evaluation(dataset_dir: Path, n_tasks: int, model: str) -> list[TaskResult]:
+    """Run the full evaluation. Returns one TaskResult per task."""
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        raise RuntimeError("ANTHROPIC_API_KEY not set in environment.")
+
+    client = Anthropic(api_key=api_key)
+    state = WorkingState(dataset_dir=dataset_dir.resolve())
+    params_df = load_parameters(str(dataset_dir))
+    tasks = build_task_set(state, params_df, n_tasks=n_tasks)
+
+    results: list[TaskResult] = []
+    print(f"\n{'='*72}")
+    print(f"UMW Eval Harness v0 — running {len(tasks)} tasks on {model}")
+    print(f"Dataset: {dataset_dir}")
+    print(f"{'='*72}\n")
+
+    for i, task in enumerate(tasks, start=1):
+        print(f"[{i}/{len(tasks)}] {task.task_id}  (Tier {task.tier})")
+        print(f"  Question: {task.question[:90]}{'...' if len(task.question) > 90 else ''}")
+
+        # Reset the state's loaded cycle between tasks so the agent starts fresh.
+        # The orchestrator instance is reused (it caches trained models).
+        state.loaded_cycle_path = None
+        state.loaded_signal = None
+        state.loaded_diagnostic = None
+
+        # Compute ground truth before the agent runs (the GT helpers may load
+        # cycles themselves; that's fine — they leave state ready for the agent
+        # or the agent will re-load).
+        try:
+            expected = task.ground_truth_fn(state, params_df)
+        except Exception as e:
+            expected = f"GT_ERROR: {e}"
+        state.loaded_cycle_path = None
+        state.loaded_signal = None
+        state.loaded_diagnostic = None
+
+        t0 = time.perf_counter()
+        try:
+            answer, metrics = run_agent(client, model, task.question, state)
+            err = None
+        except Exception as e:
+            answer = f"AGENT_ERROR: {type(e).__name__}: {e}"
+            metrics = {"input_tokens": 0, "output_tokens": 0,
+                       "tool_calls": [], "n_turns": 0}
+            err = f"{type(e).__name__}: {e}"
+        latency = time.perf_counter() - t0
+
+        check = task.check_fn or _default_check
+        correct = check(answer, expected) if err is None else False
+
+        result = TaskResult(
+            task_id=task.task_id,
+            question=task.question,
+            final_answer=answer,
+            expected_answer=expected,
+            correct=correct,
+            latency_s=latency,
+            input_tokens=metrics["input_tokens"],
+            output_tokens=metrics["output_tokens"],
+            tool_calls=metrics["tool_calls"],
+            n_turns=metrics["n_turns"],
+            error=err,
+        )
+        results.append(result)
+
+        marker = "✓" if correct else ("✗" if err is None else "!")
+        print(f"  {marker}  answer={answer!r}  expected={expected!r}")
+        print(f"     latency={latency:.1f}s  tokens={metrics['input_tokens']}+{metrics['output_tokens']}  "
+              f"tool_calls={len(metrics['tool_calls'])}  turns={metrics['n_turns']}\n")
+
+    return results
+
+
+def print_summary(results: list[TaskResult]) -> None:
+    """Pretty-print the aggregate metrics."""
+    print(f"\n{'='*72}")
+    print("SUMMARY")
+    print(f"{'='*72}\n")
+    n = len(results)
+    correct = sum(1 for r in results if r.correct)
+    total_latency = sum(r.latency_s for r in results)
+    total_in = sum(r.input_tokens for r in results)
+    total_out = sum(r.output_tokens for r in results)
+    total_calls = sum(len(r.tool_calls) for r in results)
+
+    print(f"  Tasks:           {n}")
+    print(f"  Correct:         {correct}/{n} = {100*correct/n:.0f}%" if n else "  Correct:         n/a")
+    print(f"  Total latency:   {total_latency:.1f}s  (avg {total_latency/n:.1f}s)" if n else "")
+    print(f"  Total tokens:    input={total_in:,}  output={total_out:,}")
+    # Haiku 4.5 pricing as of mid-2026: ~$1/M input, ~$5/M output.
+    cost = total_in * 1e-6 + total_out * 5e-6
+    print(f"  Approx cost:     ${cost:.3f}  (Haiku pricing)")
+    print(f"  Total tool calls: {total_calls}")
+    if n:
+        print(f"  Avg tool calls/task: {total_calls/n:.1f}")
+
+    # Per-tier breakdown
+    print(f"\n  Per tier:")
+    for tier in (1, 2):
+        tier_results = [r for r in results if r.task_id.startswith(f"T{tier}-")]
+        if tier_results:
+            tc = sum(1 for r in tier_results if r.correct)
+            print(f"    Tier {tier}: {tc}/{len(tier_results)} correct")
+
+    # Tool usage distribution
+    tool_counts: dict[str, int] = {}
+    for r in results:
+        for tc in r.tool_calls:
+            tool_counts[tc["name"]] = tool_counts.get(tc["name"], 0) + 1
+    if tool_counts:
+        print(f"\n  Tool-call distribution:")
+        for name, count in sorted(tool_counts.items(), key=lambda x: -x[1]):
+            print(f"    {name:<30} {count}")
+    print()
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--dataset", required=True,
+                    help="Path to the UMW Dataset directory")
+    ap.add_argument("--n-tasks", type=int, default=6,
+                    help="Number of tasks to run (default: 6)")
+    ap.add_argument("--model", default=DEFAULT_MODEL,
+                    help=f"Anthropic model to use (default: {DEFAULT_MODEL})")
+    ap.add_argument("--save-json", default=None,
+                    help="Optional path to save raw results as JSON")
+    args = ap.parse_args()
+
+    dataset_dir = Path(args.dataset)
+    if not dataset_dir.exists():
+        ap.error(f"Dataset path does not exist: {dataset_dir}")
+
+    results = run_evaluation(dataset_dir, args.n_tasks, args.model)
+    print_summary(results)
+
+    if args.save_json:
+        # Strip non-serializable fields
+        records = [
+            {
+                "task_id": r.task_id,
+                "question": r.question,
+                "final_answer": r.final_answer,
+                "expected_answer": r.expected_answer,
+                "correct": r.correct,
+                "latency_s": r.latency_s,
+                "input_tokens": r.input_tokens,
+                "output_tokens": r.output_tokens,
+                "tool_calls": r.tool_calls,
+                "n_turns": r.n_turns,
+                "error": r.error,
+            }
+            for r in results
+        ]
+        Path(args.save_json).write_text(json.dumps(records, indent=2, default=str))
+        print(f"Saved raw results to {args.save_json}")
+
+
+if __name__ == "__main__":
+    main()
